@@ -1,6 +1,22 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));         
 
 :root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --shadow-nav: -8px 10px 16px 6px rgba(0,0,0,0.25);
+  --shadow-navdark: -8px 10px 16px 6px rgba(255, 255, 255, 0.425);
+  --shadow-hero: -12px 8px 16px 2px rgba(0, 0, 0, 0.404);
+  --shadow-herodark: -12px 8px 16px 2px rgba(255, 255, 255, 0.486);
+}
+
+:root.dark {
+  --background: #171717;
+  --foreground: #ffffff;
+}
+
+:root.light {
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -8,19 +24,30 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-manrope: var(--font-manrope);
+  --font-inter: var(--font-inter);
+
+  --shadow-nav: var(--shadow-nav);
+  --shadow-hero: var(--shadow-hero);
+  --shadow-nav-dark: var(--shadow-navdark);
+  --shadow-herodark: var(--shadow-herodark);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.light):not(.dark) {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
 }
